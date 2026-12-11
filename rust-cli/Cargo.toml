@@ -1,0 +1,10 @@
+[package]
+name = "jvlang-relay-audit"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency CLI to audit LLM API relay effective discount (promo x model multiplier x group multiplier x EU VAT) and verify live uptime via jvlangai.com."
+license = "MIT"
+repository = "https://github.com/2EU55/relay-discount-truth-audit"
+homepage = "https://jvlangai.com/alive"
+keywords = ["llm", "api", "claude", "openai", "pricing"]
+categories = ["command-line-utilities", "development-tools"]

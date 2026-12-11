@@ -1,0 +1,102 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Jvlang AI Relay Uptime & Price Audit API (Read-Only)",
+    "version": "2026.12.11",
+    "description": "Read-only aggregate monitoring API tracking 775 third-party LLM API relays (360 online / 46.5% survival rate as of 2026-12-11, 413 consecutive down alerts). Always verify live green status at https://jvlangai.com/alive before topping up.",
+    "contact": {
+      "name": "Jvlang AI",
+      "url": "https://jvlangai.com/open-data"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://jvlangai.com",
+      "description": "Production read-only endpoints"
+    }
+  ],
+  "paths": {
+    "/assets/v2/data/alive.json": {
+      "get": {
+        "operationId": "getRelayUptimeSnapshot",
+        "summary": "Get daily relay uptime summary (775 monitored, 360 online, 413 down alerts)",
+        "responses": {
+          "200": {
+            "description": "Daily uptime JSON snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "day": {
+                      "type": "string",
+                      "example": "2026-12-11"
+                    },
+                    "s": {
+                      "type": "array",
+                      "description": "Online stable relays"
+                    },
+                    "r": {
+                      "type": "array",
+                      "description": "Newly down relays this week"
+                    },
+                    "w": {
+                      "type": "array",
+                      "description": "Consecutive >=3 days down warnings"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "callRemoteMcp",
+        "summary": "Stateless Streamable HTTP MCP JSON-RPC 2.0 endpoint (check_relay_status, get_cheapest_model, list_stable_relays)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "id",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "example": "tools/list"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response"
+          }
+        }
+      }
+    }
+  }
+}

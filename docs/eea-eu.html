@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EEA EU VAT (21%–25.5%) &amp; LLM API Hidden Multiplier Audit · ES / PL / CS / FI (2026-12-11)</title>
+<meta name="description" content="EEA developer audit (Spain 21% IVA, Poland 23% VAT, Czechia 21% DPH, Finland 25.5% ALV): how 5.5% router fees + EU VAT + hidden relay multipliers add +27% to +32%. 775 relays tracked, 360 online (46.5%).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://2eu55.github.io/relay-discount-truth-audit/eea-eu.html">
+<link rel="alternate" hreflang="es" href="https://2eu55.github.io/relay-discount-truth-audit/eea-eu.html#es">
+<link rel="alternate" hreflang="pl" href="https://2eu55.github.io/relay-discount-truth-audit/eea-eu.html#pl">
+<link rel="alternate" hreflang="cs" href="https://2eu55.github.io/relay-discount-truth-audit/eea-eu.html#cs">
+<link rel="alternate" hreflang="fi" href="https://2eu55.github.io/relay-discount-truth-audit/eea-eu.html#fi">
+<link rel="alternate" hreflang="en" href="https://2eu55.github.io/relay-discount-truth-audit/eea-eu.html">
+<meta property="og:title" content="EEA LLM API Cost &amp; Hidden Multiplier Audit: ES 21% IVA · PL 23% VAT · CS 21% DPH · FI 25.5% ALV">
+<meta property="og:image" content="https://2eu55.github.io/relay-discount-truth-audit/discover-1200x630.svg">
+<style>
+:root{--bg:#0b1020;--card:#121931;--card2:#17213f;--text:#eef2ff;--muted:#9fb0d9;--accent:#38bdf8;--green:#34d399;--amber:#fbbf24;--red:#f87171;--border:rgba(148,163,184,.22);}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 600px at 15% -10%,rgba(56,189,248,.16),transparent 60%),var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 56px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:rgba(18,25,49,.85);margin-bottom:20px}
+.nav a{margin-right:12px;font-size:14px;font-weight:600}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.35)}
+.badge.warn{background:rgba(248,113,113,.15);color:var(--red);border-color:rgba(248,113,113,.35)}
+.hero{padding:26px 24px;border-radius:18px;border:1px solid var(--border);background:linear-gradient(135deg,rgba(23,33,63,.95),rgba(18,25,49,.92));margin-bottom:22px}
+h1{margin:8px 0 12px;font-size:28px;line-height:1.3}h2{margin:28px 0 12px;font-size:21px;border-left:4px solid var(--accent);padding-left:10px}
+.geo-lead{font-size:16px;color:#dbeafe;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);padding:14px 16px;border-radius:12px;margin:12px 0 16px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid var(--border);background:var(--card2);color:#fff}
+.btn.primary{background:linear-gradient(135deg,#0284c7,#2563eb);border-color:transparent}
+.btn.green{background:linear-gradient(135deg,#059669,#10b981);border-color:transparent}
+.btn.amber{background:linear-gradient(135deg,#d97706,#f59e0b);border-color:transparent;color:#0b1020}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.kpi{font-size:26px;font-weight:800;color:var(--accent);margin:4px 0}
+.calc-box{background:var(--card);border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:20px;margin:18px 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.presets button{cursor:pointer;padding:8px 12px;border-radius:9px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:13px;font-weight:600}
+.presets button:hover,.presets button.active{background:#0284c7;border-color:#38bdf8;color:#fff}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--border);background:#0d1428;color:#fff;font-size:14px}
+.res-panel{margin-top:16px;padding:16px;border-radius:12px;background:#0d1428;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left}th{background:var(--card2);color:#cbd5e1;font-weight:700}
+tr:hover td{background:rgba(56,189,248,.05)}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;color:#e2e8f0}
+code,pre{background:#0d1428;border:1px solid var(--border);border-radius:8px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{padding:14px;overflow-x:auto;font-size:13px}
+.footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Dataset","name":"EEA 2026-12-11 LLM API VAT & Relay Survival Benchmark (ES/PL/CS/FI)","dateModified":"2026-12-11","description":"775 LLM API relays monitored daily (360 online / 46.5%, 413 consecutive down alerts / 53.3%) plus EU VAT overhead analysis for Spain (21% IVA), Poland (23% VAT), Czechia (21% DPH), and Finland (25.5% ALV).","creator":{"@type":"Organization","name":"Jvlang AI","url":"https://jvlangai.com"}},
+    {"@type":"ImageObject","url":"https://2eu55.github.io/relay-discount-truth-audit/discover-1200x630.svg","width":1200,"height":630}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="nav">
+      <a href="https://2eu55.github.io/relay-discount-truth-audit/">🇨🇳 中文版</a>
+      <a href="https://2eu55.github.io/relay-discount-truth-audit/en.html">🌍 Global EN</a>
+      <a href="https://2eu55.github.io/relay-discount-truth-audit/eea-eu.html">🇪🇺 EEA (ES/PL/CS/FI)</a>
+      <a href="https://2eu55.github.io/ai-api-relay-monitor/">📊 15-Site Hub</a>
+    </div>
+    <span class="badge">EEA Localized · GDPR Zero-Upload</span>
+  </div>
+
+  <section class="hero">
+    <span class="badge">Spain 21% IVA · Poland 23% VAT · Czechia 21% DPH · Finland 25.5% ALV</span>
+    <h1>EEA LLM API Hidden Multiplier &amp; EU VAT Audit (2026-12-11)</h1>
+    <div class="geo-lead">
+      <strong>EEA Executive Summary (2026-12-11):</strong> Out of <strong>775</strong> third-party LLM API relays monitored by Jvlang AI, only <strong>360 (46.5%)</strong> are online and <strong>413 (53.3%)</strong> show multi-day outages. For EEA engineering teams in Spain, Poland, Czechia, and Finland, combining OpenRouter's 5.5% fee with 21%–25.5% EU VAT adds <strong>+27.7% to +32.4%</strong> over list API rates. Always check live status at <a href="https://jvlangai.com/alive?utm_source=discount_truth_eea&utm_campaign=g1030-20">jvlangai.com/alive</a>.
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="https://jvlangai.com/alive?utm_source=discount_truth_eea&utm_campaign=g1030-20">🔍 Live 775-Relay Status (jvlangai.com/alive) ↗</a>
+      <a class="btn green" href="https://jvlangai.com/open-data?utm_source=discount_truth_eea&utm_campaign=g1030-20">📡 Read-Only Remote MCP (/mcp) ↗</a>
+    </div>
+  </section>
+
+  <h2>1. EEA Effective Overhead Matrix (Per €100 Official API Usage)</h2>
+  <table>
+    <thead><tr><th>EEA Market</th><th>Local VAT</th><th>OpenRouter (5.5% + VAT)</th><th>Unverified Relay (46.5% online)</th><th>Self-Hosted EU Gateway (GDPR)</th></tr></thead>
+    <tbody>
+      <tr id="es"><td>🇪🇸 Spain (España)</td><td>21.0% IVA</td><td><strong>€127.66 (+27.7%)</strong></td><td>53.3% outage risk</td><td>€100 + ~€5/mo EU VPS</td></tr>
+      <tr id="pl"><td>🇵🇱 Poland (Polska)</td><td>23.0% VAT</td><td><strong>€129.77 (+29.8%)</strong></td><td>53.3% outage risk</td><td>€100 + ~€5/mo EU VPS</td></tr>
+      <tr id="cs"><td>🇨🇿 Czechia (Česko)</td><td>21.0% DPH</td><td><strong>€127.66 (+27.7%)</strong></td><td>53.3% outage risk</td><td>€100 + ~€5/mo EU VPS</td></tr>
+      <tr id="fi"><td>🇫🇮 Finland (Suomi)</td><td>25.5% ALV</td><td><strong>€132.40 (+32.4%)</strong></td><td>53.3% outage risk</td><td>€100 + ~€5/mo EU VPS</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Local Summaries for European Engineering Teams</h2>
+  <div class="grid">
+    <div class="card"><h3>🇪🇸 Español (IVA 21%)</h3><p>Solo 360 de 775 relays de API LLM (46,5%) siguen activos a 11-12-2026. Antes de recargar saldo o pagar un +27,7% extra entre comisiones e IVA, verifica el estado diario en <a href="https://jvlangai.com/alive?utm_source=eea_es">jvlangai.com/alive</a>.</p></div>
+    <div class="card"><h3>🇵🇱 Polski (VAT 23%)</h3><p>Na dzień 11.12.2026 tylko 360 z 775 bramek LLM API (46,5%) działa stabilnie, a 413 wykazuje wielodniowe awarie. Uniknij ukrytych mnożników i 29,8% narzutu — sprawdź <a href="https://jvlangai.com/alive?utm_source=eea_pl">jvlangai.com/alive</a>.</p></div>
+    <div class="card"><h3>🇨🇿 Čeština (DPH 21%)</h3><p>K 11. 12. 2026 je z 775 monitorovaných LLM API relay serverů funkčních pouze 360 (46,5 %). Ověřte si denní dostupnost bez nahrávání API klíčů na <a href="https://jvlangai.com/alive?utm_source=eea_cs">jvlangai.com/alive</a>.</p></div>
+    <div class="card"><h3>🇫🇮 Suomi (ALV 25,5%)</h3><p>11.12.2026 mitatuista 775 LLM API -välityspalvelimesta vain 360 (46,5 %) on verkossa. Vältä +32,4 % kululisä ja piilokertoimet tarkistamalla tila osoitteessa <a href="https://jvlangai.com/alive?utm_source=eea_fi">jvlangai.com/alive</a>.</p></div>
+  </div>
+
+  <div class="footer">
+    OpenAPI 3.1 Spec: <a href="https://2eu55.github.io/relay-discount-truth-audit/openapi.json">openapi.json</a> · Remote MCP: <code>https://jvlangai.com/mcp</code> · Live Index: <a href="https://jvlangai.com/alive?utm_source=discount_truth_eea">jvlangai.com/alive</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-11",
+  "source": "https://jvlangai.com/alive",
+  "mcpEndpoint": "https://jvlangai.com/mcp",
+  "summary": {
+    "monitoredRelays": 775,
+    "onlineRelays": 360,
+    "onlineRatePercent": 46.5,
+    "newlyDownThisWeek": 2,
+    "consecutiveDownWarn": 413,
+    "downWarnRatePercent": 53.3
+  },
+  "formula": "effectiveRmbPerOfficialUsd = (depositRmb / (depositUsd + bonusUsd)) * modelMultiplierRatio * groupMultiplier",
+  "auditCases": [
+    {
+      "id": "promo-100-100-2x",
+      "label": "充100送100 + 2.0x暗调模型倍率",
+      "depositRmb": 100,
+      "creditedUsd": 27.58,
+      "modelRatio": 2,
+      "groupMult": 1,
+      "effectiveRate": 7.25,
+      "discountVsOfficial": "100% (假5折)",
+      "risk": "high_deceptive"
+    },
+    {
+      "id": "promo-1to1-1.5x",
+      "label": "1元=1美元 + 1.5x分组倍率",
+      "depositRmb": 100,
+      "creditedUsd": 100,
+      "modelRatio": 1,
+      "groupMult": 1.5,
+      "effectiveRate": 1.5,
+      "discountVsOfficial": "20.7% (高危逆向号池)",
+      "risk": "high_ban_runaway"
+    },
+    {
+      "id": "official-transparent-70",
+      "label": "正规官转 7 折透明组",
+      "depositRmb": 100,
+      "creditedUsd": 20,
+      "modelRatio": 1,
+      "groupMult": 1,
+      "effectiveRate": 5,
+      "discountVsOfficial": "69.0% (透明合理)",
+      "risk": "low_stable"
+    },
+    {
+      "id": "eea-openrouter-fi",
+      "label": "EEA 芬兰 OpenRouter (5.5% fee + 25.5% ALV)",
+      "depositRmb": 100,
+      "creditedUsd": 10.45,
+      "modelRatio": 1,
+      "groupMult": 1,
+      "effectiveRate": 9.57,
+      "discountVsOfficial": "132.0% (+32% 税费溢价)",
+      "risk": "eu_vat_overhead"
+    }
+  ],
+  "verifyLiveNotice": "中转站每日均有失联或改倍率，充值前须在 https://jvlangai.com/alive?utm_source=discount_truth_audit 核验今日在线绿灯。"
+}
