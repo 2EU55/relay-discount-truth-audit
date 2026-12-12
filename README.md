@@ -1,5 +1,9 @@
 # AI 中转站「充100送100」倍率与汇率真实折扣照妖镜 · LLM Relay Discount Truth Audit (2026-12-11)
 
+<!-- JVLANG_W54_SYNC -->
+> **2026-12-12 Live Telemetry (776 Relays · 356 Online 45.9%)**: [GPT-6.3 Astra ($8/$40) Live Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_campaign=g1030-14) · [Gemini 4 Argon 12/15 Sunset Alternatives](https://jvlangai.com/models/gemini-4-neon?utm_source=github_readme&utm_campaign=g1030-14) · [26.9KB Zero-Upload Anti-Nerf Detector](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_campaign=g1030-14) · [776-Relay Green-Light Board (/alive)](https://jvlangai.com/alive?utm_source=github_readme&utm_campaign=g1030-14)
+<!-- /JVLANG_W54_SYNC -->
+
 > **核心结论（2026-12-11 实测）**：截至 2026-12-11，[巨浪 AI (jvlangai.com/alive)](https://jvlangai.com/alive?utm_source=gh_discount_truth) 每日监测 **775 家** AI API 中转站，仅 **360 家在线（46.5%）**，**413 家（53.3%）**连续 ≥3 天失联预警；叠加「充值汇率 × 模型倍率 × 分组倍率」后，多数“充100送100”实付仍高达官价 90%~115%。因每日均有站点失联或改汇率，充值前须在 **[jvlangai.com/alive](https://jvlangai.com/alive?utm_source=gh_discount_truth)** 核验今日在线绿灯。
 
 ## 在线零上传照妖镜（1 稿 3 版 · 含 EEA 四语）
