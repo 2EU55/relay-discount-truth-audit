@@ -1,57 +1,35 @@
-<!-- jvlang-wave58-2026-12-12 -->
-> **[2026-12-12 实时同步 · 356/776 活站 (45.9%)]** 刚升级零上传工具：[配置生成器 (Claude Code 解耦 + Codex `wire_api="responses"`)](https://jvlangai.com/tools/config-generator?utm_source=github_readme&utm_campaign=tutorial-share) · [缓存 ROI 验算](https://jvlangai.com/tools/cache-roi-calc?utm_source=github_readme&utm_campaign=tutorial-share) · [倍率真相审计](https://jvlangai.com/tools/relay-rate-auditor?utm_source=github_readme&utm_campaign=tutorial-share) · [GPT-6.2 vs Gemini 4 指南](https://jvlangai.com/guides/gpt-6-2-vs-gemini-4-api-price-comparison?utm_source=github_readme&utm_campaign=tutorial-share) · **不想折腾 API Key / 担心卡网黑卡封号？直达 40 款独享成品号/不上号直充比价 [jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge?utm_source=github_readme&utm_campaign=tutorial-share)（客服微信 `2EU5`）**
+# AI 中转站倍率与汇率真实成本核对 · LLM Relay Rate & Monthly Cost Audit
 
-# AI 中转站「充100送100」倍率与汇率真实折扣照妖镜 · LLM Relay Discount Truth Audit (2026-12-11)
+> **解决什么问题？** 在 Claude Code / Codex CLI / Cursor 中纠结「按量中转 API」还是「官方包月订阅」时，如何先把中转站的充值汇率、模型倍率与分组倍率算清楚，再与订阅月费和限额独立比较。
 
-<!-- JVLANG_LIVE_SNAPSHOT -->
-> **2026-12-12 Live Audit (356/776 Relays Online · 45.9% · 413 Offline Alerts)**: [30s Zero-Upload Anti-Nerf Blind Test](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Context Cache Simulator](https://jvlangai.com/tools/context-cache-simulator?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [GPT-6.3 Astra ($8/$40)](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Gemini 4 Argon Dec 15 EOL](https://jvlangai.com/models/gemini-4-argon?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Live Uptime Board](https://jvlangai.com/alive?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11)
-<!-- JVLANG_LIVE_SNAPSHOT -->
+## 两步独立核对法（2026-12-12 更新）
 
+1. **第一步：核算按量调用的真实月实付（不含未核实折扣承诺）**
+   - 公式：实际月实付 (CNY) = [(月输入M × 模型输入基准价 + 月输出M × 模型输出基准价) × 模型倍率 × 分组倍率] × 充值汇率 (CNY /  额度)
+   - 假设样例：月输入 10M + 输出 2M tokens，选用标准价 $4//M 的模型（示例参考：gemini-4-carbon 厂商标准价 $4//M，2026-12-12 核验；请区分厂商直售价与聚合平台参考价），若某站充值汇率 ¥2.50 = 、模型倍率 1.0x、分组倍率 1.5x，则月实付为 ( + ) × 1.5 × ¥2.50 = ¥300。
+   - 在线零上传换算入口：[**中转站真实汇率与倍率核算器**](https://jvlangai.com/tools/relay-rate-auditor?utm_source=github&utm_medium=readme&utm_campaign=g1030-03)
+2. **第二步：单独对比订阅月费与限额边界**
+   - 工具仅用于核对按量实际单价与费用，**不会自动判断按量与订阅谁更划算**；请将第一步算出的月实付，结合官方订阅的固定月费、5 小时/周限额及自身峰值波动独立判断。
 
-<!-- JVLANG_W54_SYNC -->
-> **2026-12-12 Live Telemetry (776 Relays · 356 Online 45.9%)**: [GPT-6.3 Astra ($8/$40) Live Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_campaign=g1030-14) · [Gemini 4 Argon 12/15 Sunset Alternatives](https://jvlangai.com/models/gemini-4-neon?utm_source=github_readme&utm_campaign=g1030-14) · [26.9KB Zero-Upload Anti-Nerf Detector](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_campaign=g1030-14) · [776-Relay Green-Light Board (/alive)](https://jvlangai.com/alive?utm_source=github_readme&utm_campaign=g1030-14)
-<!-- /JVLANG_W54_SYNC -->
+## 充值前核查与近期已核实变价提醒（核验日期：2026-12-12）
 
-> **核心结论（2026-12-11 实测）**：截至 2026-12-11，[巨浪 AI (jvlangai.com/alive)](https://jvlangai.com/alive?utm_source=gh_discount_truth) 每日监测 **775 家** AI API 中转站，仅 **360 家在线（46.5%）**，**413 家（53.3%）**连续 ≥3 天失联预警；叠加「充值汇率 × 模型倍率 × 分组倍率」后，多数“充100送100”实付仍高达官价 90%~115%。因每日均有站点失联或改汇率，充值前须在 **[jvlangai.com/alive](https://jvlangai.com/alive?utm_source=gh_discount_truth)** 核验今日在线绿灯。
-
-## 在线零上传照妖镜（1 稿 3 版 · 含 EEA 四语）
-- 🇨🇳 中文交互式照妖镜：https://2eu55.github.io/relay-discount-truth-audit/
-- 🌍 Global English Audit：https://2eu55.github.io/relay-discount-truth-audit/en.html
-- 🇪🇺 EEA 欧洲四语（ES 21% IVA / PL 23% VAT / CS 21% DPH / FI 25.5% ALV）：https://2eu55.github.io/relay-discount-truth-audit/eea-eu.html
-- ⚙️ 只读 OpenAPI 3.1 合约：https://2eu55.github.io/relay-discount-truth-audit/openapi.json
-- 📡 IDE 一行零安装远程 MCP：`claude mcp add --transport http jvlang https://jvlangai.com/mcp`
-
-## 常见促销套路真实成本对比表（2026-12-11）
-
-| 促销话术 / 渠道类型 | 标称折扣 | 隐藏叠加项 | 实付 RMB / 官方 $1 | 真实折数 | 核验入口 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 充100送100 + 2.0x 模型倍率 | 看似 5 折 | 模型倍率暗翻倍 | ¥7.25 | **100%（假 5 折）** | [核验透明站](https://jvlangai.com/best/claude-api?utm_source=gh_discount_truth) |
-| 1元=1美元 + 1.5x 分组倍率 | 看似 1.4 折 | 逆向号池高封号 | ¥1.50 | **20.7%（高危）** | [查跑路预警](https://jvlangai.com/alive?utm_source=gh_discount_truth) |
-| 正规官转 7 折透明组 | 约 6.9 折 | 1.0x 透明倍率 | ¥5.00 | **69.0%（合理）** | [今日在线绿灯](https://jvlangai.com/alive?utm_source=gh_discount_truth) |
-| EEA OpenRouter (5.5%+25.5% ALV) | 官方价 | 5.5% 费 + EU VAT | ¥9.57 | **132.4%（+32.4%）** | [EEA 替代方案](https://2eu55.github.io/relay-discount-truth-audit/eea-eu.html) |
-| 阿里云百炼 / 腾讯云合规通道 | 包月/专票 | 0 跑路 + 增值税专票 | 包月封顶 | **合规首选** | [百炼](https://jvlangai.com/go/aliyun-coding-plan?utm_source=gh_discount_truth) / [腾讯云](https://jvlangai.com/go/tencent-cloud-cps?utm_source=gh_discount_truth) |
+- **充值前查站记录**：[**中转站每日存活榜 /alive**](https://jvlangai.com/alive?utm_source=github&utm_medium=readme&utm_campaign=g1030-03)（注意区分官网可达、报价更新与真实 API 可用，单点超时或暂无历史记录不代表确认跑路，建议小额试充验证）。
+- **gemini-4-argon 退役窗口**：将于 2026-12-15 退役并自动路由至 gemini-4-carbon（厂商标准价 $4//M，开启思考模式会增加思考 token 拉高实付）。
+- **gemini-3-8-flash 变价窗口**：厂商直售首发价 $0.75/.75/M 持续至 2026-12-31，2027-01-01 起翻倍至 $1.50/.50/M（聚合平台参考价与厂商直售价存在差异，请按实际通道核算）。
 
 ## 本地离线双 CLI（100% 零 Key 上传）
 
-```bash
+`ash
 # Node.js 零依赖离线计算
 node scripts/discount-truth.mjs --pay 100 --credit 200 --recharge-rate 7.25 --model-mult 2.0 --group-mult 1.0
 
 # Rust 零依赖离线计算（rust-cli/）
 cd rust-cli && cargo run -- --pay 100 --credit 200 --rate 7.25 --model-mult 2.0 --group-mult 1.0 --vat 23
-```
+`
 
-## 15 站自有监测矩阵
-- 总枢纽：[2eu55.github.io/ai-api-relay-monitor](https://2eu55.github.io/ai-api-relay-monitor/)
-- 主站实时存活榜：[https://jvlangai.com/alive](https://jvlangai.com/alive?utm_source=gh_discount_truth)
-- 成品号与官方代充：[https://jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge?utm_source=gh_discount_truth)
+## 在线辅助与只读 MCP
 
-<!-- JVLANG-LIVE-SYNC-START -->
-> **2026-12-12 Live Benchmark Sync (776 Relays · 356 Online / 45.9%)**:
-> - 🔥 **Gemini 3.8 Flash 20-Day Price Hike & Claude 403 Decouple**: https://jvlangai.com/guides/gemini-3-8-flash-price-hike-claude-403-decouple
-> - 🔍 **Zero-Upload Relay FX & Multiplier Auditor (1 RMB = 1 USD Trap)**: https://jvlangai.com/tools/relay-rate-auditor
-> - 📊 **GPT-6.3 Astra ($8/$40) & 18 Flagships Live Quotes**: https://jvlangai.com/models/gpt-6-3-astra | **Remote MCP**: `https://jvlangai.com/mcp`
-<!-- JVLANG-LIVE-SYNC-END -->
-
-<!-- jvlang-wave55-context-cache -->
-> **2026-12-12 Live Tool**: Test whether a 0.5x discount relay costs **2.08x more** by turn 25 due to stripped Prompt Cache reads — zero-upload local [Context Cache Simulator](https://jvlangai.com/tools/context-cache-simulator?utm_source=github&utm_medium=oss_readme&utm_campaign=g1030-19) · [354-Relay Live Green Board](https://jvlangai.com/alive?utm_source=github&utm_medium=oss_readme&utm_campaign=g1030-19) · [GPT-6.3 Astra / Gemini 4 Benchmark](https://2eu55.github.io/ai-api-relay-monitor/eu-coding-agent-context-cache-tax-gpt63-claude55-gemini4-vat-2026-12-12.html)
+- 在线汇率与倍率核算器：https://jvlangai.com/tools/relay-rate-auditor?utm_source=github&utm_medium=readme&utm_campaign=g1030-03
+- 充值前查站记录：https://jvlangai.com/alive?utm_source=github&utm_medium=readme&utm_campaign=g1030-03
+- 只读远程 MCP：claude mcp add --transport http jvlang https://jvlangai.com/mcp
+- 完整两步核对 Gist：https://gist.github.com/2EU55/9c1ab4dc43e37e735737cce35c2e0c6a
