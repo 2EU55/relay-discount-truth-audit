@@ -33,3 +33,10 @@ cd rust-cli && cargo run -- --pay 100 --credit 200 --rate 7.25 --model-mult 2.0 
 - 总枢纽：[2eu55.github.io/ai-api-relay-monitor](https://2eu55.github.io/ai-api-relay-monitor/)
 - 主站实时存活榜：[https://jvlangai.com/alive](https://jvlangai.com/alive?utm_source=gh_discount_truth)
 - 成品号与官方代充：[https://jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge?utm_source=gh_discount_truth)
+
+<!-- JVLANG-LIVE-SYNC-START -->
+> **2026-12-12 Live Benchmark Sync (776 Relays · 356 Online / 45.9%)**:
+> - 🔥 **Gemini 3.8 Flash 20-Day Price Hike & Claude 403 Decouple**: https://jvlangai.com/guides/gemini-3-8-flash-price-hike-claude-403-decouple
+> - 🔍 **Zero-Upload Relay FX & Multiplier Auditor (1 RMB = 1 USD Trap)**: https://jvlangai.com/tools/relay-rate-auditor
+> - 📊 **GPT-6.3 Astra ($8/$40) & 18 Flagships Live Quotes**: https://jvlangai.com/models/gpt-6-3-astra | **Remote MCP**: `https://jvlangai.com/mcp`
+<!-- JVLANG-LIVE-SYNC-END -->
